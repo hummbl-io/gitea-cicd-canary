@@ -5,7 +5,7 @@ on:
 
 jobs:
   merge-gate-check:
-    runs-on: self-hosted
+    runs-on: anvil:host
     steps:
       - name: Checkout
         uses: actions/checkout@v4
