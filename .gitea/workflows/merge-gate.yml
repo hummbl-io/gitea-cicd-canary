@@ -1,0 +1,20 @@
+name: Merge Gate Canary
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  merge-gate-check:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify canary doc exists
+        shell: bash
+        run: |
+          test -f docs/merge-gate-canary-2026-05-27.md && echo "Canary doc verified"
+      - name: Report gate status
+        shell: bash
+        run: |
+          echo "merge_gate=pass" >> "$GITHUB_OUTPUT"
+          echo "Merge gate canary passed at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
