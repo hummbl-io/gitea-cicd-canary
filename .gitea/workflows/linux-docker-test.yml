@@ -1,0 +1,25 @@
+name: Linux Docker Test
+on:
+  workflow_dispatch:
+jobs:
+  linux-docker-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Linux environment
+        shell: bash
+        run: |
+          echo "OS: $(uname -a)"
+          echo "User: $(whoami)"
+          echo "Python: $(python3 --version 2>&1 || echo 'no python3')"
+          echo "Bash: $(bash --version | head -1)"
+      - name: Test file operations
+        shell: bash
+        run: |
+          echo "hello from docker" > /tmp/test.txt
+          cat /tmp/test.txt
+          echo "File test passed"
+      - name: Report success
+        shell: bash
+        run: |
+          echo "linux_docker_test=pass"
+          echo "Linux Docker CI test passed at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
