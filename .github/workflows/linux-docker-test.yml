@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   linux-docker-test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - name: Verify Linux environment
         shell: bash
